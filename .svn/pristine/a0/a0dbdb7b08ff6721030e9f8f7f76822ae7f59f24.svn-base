@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+	<appSettings>
+		<add key="webpages:Version" value="3.0.0.0" />
+		<add key="webpages:Enabled" value="false" />
+		<add key="ClientValidationEnabled" value="true" />
+		<add key="UnobtrusiveJavaScriptEnabled" value="true" />
+		<add key="LogMode" value="1" />
+		<add key="ERPATH" value="C:\ElogSmrtSnx\ERSmrtSnx.txt" />
+		<add key="CSVPATH" value="C:\inetpub\wwwroot\SmartSnax\Data\"/>
+		<add key="TIMEOUT" value="60" />
+	</appSettings>
+	<connectionStrings>
+		<add name="NTPS5.MBS5NTP" connectionString="Persist Security Info=False;User ID=root;Password=root;Initial Catalog=smartsnaxdemo;Data Source=localhost;Charset=utf8;Allow Zero Datetime=true;" providerName="System.Data.SqlClient" />
+	</connectionStrings>
+  <!-- To customize the asp.net core module uncomment and edit the following section. 
+  For more info see https://go.microsoft.com/fwlink/?linkid=838655 -->
+  <!--
+  <system.webServer>
+    <handlers>
+      <remove name="aspNetCore"/>
+      <add name="aspNetCore" path="*" verb="*" modules="AspNetCoreModule" resourceType="Unspecified"/>
+    </handlers>
+    <aspNetCore processPath="%LAUNCHER_PATH%" arguments="%LAUNCHER_ARGS%" stdoutLogEnabled="false" stdoutLogFile=".\logs\stdout" />
+  </system.webServer>
+  -->
+
+</configuration>

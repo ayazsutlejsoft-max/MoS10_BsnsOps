@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Dapper">
+      <HintPath>..\DBManagement\bin\Debug\net6.0\Dapper.dll</HintPath>
+    </Reference>
+    <Reference Include="Dapper.Contrib">
+      <HintPath>..\DBManagement\bin\Debug\net6.0\Dapper.Contrib.dll</HintPath>
+    </Reference>
+    <Reference Include="MySql.Data">
+      <HintPath>..\UserBsnsOps\bin\Debug\net6.0\publish\MySql.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="MySQLCmdPrms">
+      <HintPath>..\NTPS5\bin\Debug\net6.0\MySQLCmdPrms.dll</HintPath>
+    </Reference>
+    <Reference Include="NTPS5.BsnsOps.Model">
+      <HintPath>..\NTPS5.BsnsOps.Model\NTPS5.BsnsOps.Model\bin\Debug\net6.0\NTPS5.BsnsOps.Model.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="ResourcesBsnsOps">
+      <HintPath>..\ResourcesBsnsOps\bin\Debug\net6.0\ResourcesBsnsOps.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RijndaelEncryptDecrypt">
+      <HintPath>..\ResourcesBsnsOps\bin\Debug\net6.0\RijndaelEncryptDecrypt.dll</HintPath>
+    </Reference>
+    <Reference Include="S5NTP.ErrorPublisher">
+      <HintPath>..\S5NTP.ErrorPublisher\bin\Debug\net6.0\S5NTP.ErrorPublisher.dll</HintPath>
+    </Reference>
+    <Reference Include="S5NTPDBMngt">
+      <HintPath>..\DBManagement\bin\Debug\net6.0\S5NTPDBMngt.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.SqlClient">
+      <HintPath>..\BarCommandOps\bin\Debug\net6.0\System.Data.SqlClient.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

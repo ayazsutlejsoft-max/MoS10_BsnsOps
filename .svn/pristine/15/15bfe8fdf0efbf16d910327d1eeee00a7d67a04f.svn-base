@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="ResourcesBsnsOps">
+      <HintPath>..\ResourcesBsnsOps\bin\Debug\net6.0\ResourcesBsnsOps.dll</HintPath>
+    </Reference>
+    <Reference Include="RijndaelEncryptDecrypt">
+      <HintPath>bin\Debug\net6.0\RijndaelEncryptDecrypt.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

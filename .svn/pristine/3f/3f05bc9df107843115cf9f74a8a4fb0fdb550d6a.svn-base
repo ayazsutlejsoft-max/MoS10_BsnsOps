@@ -1,0 +1,61 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="BarCommandOps - Copy.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNet.WebApi.Client" Version="5.2.9" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BarModelBsnsOps">
+      <HintPath>..\BarModelBsnsOps\bin\Debug\net6.0\BarModelBsnsOps.dll</HintPath>
+    </Reference>
+    <Reference Include="Dapper">
+      <HintPath>..\DBManagement\bin\Debug\net6.0\Dapper.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Dapper.Contrib">
+      <HintPath>..\DBManagement\bin\Debug\net6.0\Dapper.Contrib.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="MySql.Data">
+      <HintPath>..\NTPS5\bin\Debug\net6.0\MySql.Data.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="MySQLCmdPrms">
+      <HintPath>..\MySQLCmdPrms\bin\Debug\net6.0\MySQLCmdPrms.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>bin\Debug\net6.0\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NTPS5.BsnsOps.Model">
+      <HintPath>..\NTPS5.BsnsOps.Model\NTPS5.BsnsOps.Model\bin\Debug\net6.0\NTPS5.BsnsOps.Model.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="ResourcesBsnsOps">
+      <HintPath>..\ResourcesBsnsOps\bin\Debug\net6.0\ResourcesBsnsOps.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RoomsBsnsOps">
+      <HintPath>..\RoomsBsnsOps\bin\Debug\net6.0\RoomsBsnsOps.dll</HintPath>
+    </Reference>
+    <Reference Include="S5NTP.ErrorPublisher">
+      <HintPath>..\S5NTP.ErrorPublisher\bin\Debug\net6.0\S5NTP.ErrorPublisher.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="S5NTPDBMngt">
+      <HintPath>..\DBManagement\bin\Debug\net6.0\S5NTPDBMngt.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

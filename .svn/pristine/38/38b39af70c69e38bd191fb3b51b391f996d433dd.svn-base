@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "ProjectMap": {
+    "5df40dec-d0b6-4349-a95a-927b4c96aed5": {
+      "ProjectGuid": "5df40dec-d0b6-4349-a95a-927b4c96aed5",
+      "DisplayName": "S5NTP.ErrorPublisher",
+      "ColorIndex": 0
+    }
+  },
+  "NextColorIndex": 1
+}

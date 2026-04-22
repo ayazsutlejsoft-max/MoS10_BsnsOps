@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "restore": {
+    "D:\\MOS 10\\BarEventsOps\\BarEventsOps\\BarEventsOps.csproj": {}
+  },
+  "projects": {
+    "D:\\MOS 10\\BarEventsOps\\BarEventsOps\\BarEventsOps.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\MOS 10\\BarEventsOps\\BarEventsOps\\BarEventsOps.csproj",
+        "projectName": "RefillBsnsOps",
+        "projectPath": "D:\\MOS 10\\BarEventsOps\\BarEventsOps\\BarEventsOps.csproj",
+        "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
+        "outputPath": "D:\\MOS 10\\RefillBsnsOps\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net6.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net6.0": {
+            "targetAlias": "net6.0",
+            "projectReferences": {
+              "D:\\MOS 10\\BarEventsOps\\DBManagement\\S5NTPDBMngt.csproj": {
+                "projectPath": "D:\\MOS 10\\BarEventsOps\\DBManagement\\S5NTPDBMngt.csproj"
+              },
+              "D:\\MOS 10\\BarEventsOps\\NTPS5.BsnsOps.Model\\NTPS5.BsnsOps.Model\\NTPS5.BsnsOps.Model.csproj": {
+                "projectPath": "D:\\MOS 10\\BarEventsOps\\NTPS5.BsnsOps.Model\\NTPS5.BsnsOps.Model\\NTPS5.BsnsOps.Model.csproj"
+              },
+              "D:\\MOS 10\\BarEventsOps\\ResourcesBsnsOps\\ResourcesBsnsOps.csproj": {
+                "projectPath": "D:\\MOS 10\\BarEventsOps\\ResourcesBsnsOps\\ResourcesBsnsOps.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net6.0": {
+          "targetAlias": "net6.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.100\\RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

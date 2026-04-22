@@ -1,0 +1,53 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v6.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v6.0": {
+      "NTPS5.Security/1.0.0": {
+        "dependencies": {
+          "ResourcesBsnsOps": "1.0.0.0",
+          "RijndaelEncryptDecrypt": "1.0.0.24384"
+        },
+        "runtime": {
+          "NTPS5.Security.dll": {}
+        }
+      },
+      "ResourcesBsnsOps/1.0.0.0": {
+        "runtime": {
+          "ResourcesBsnsOps.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "RijndaelEncryptDecrypt/1.0.0.24384": {
+        "runtime": {
+          "RijndaelEncryptDecrypt.dll": {
+            "assemblyVersion": "1.0.0.24384",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "NTPS5.Security/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "ResourcesBsnsOps/1.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "RijndaelEncryptDecrypt/1.0.0.24384": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

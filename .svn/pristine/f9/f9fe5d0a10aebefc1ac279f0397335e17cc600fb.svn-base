@@ -1,0 +1,61 @@
+{
+  "Version": 1,
+  "ProjectMap": {
+    "62986e05-209a-426d-9e9b-d375ad4c93e3": {
+      "ProjectGuid": "62986e05-209a-426d-9e9b-d375ad4c93e3",
+      "DisplayName": "NTPS5",
+      "ColorIndex": 0
+    },
+    "a2fe74e1-b743-11d0-ae1a-00a0c90fffc3": {
+      "ProjectGuid": "a2fe74e1-b743-11d0-ae1a-00a0c90fffc3",
+      "DisplayName": "Miscellaneous Files",
+      "ColorIndex": -1
+    },
+    "f0ca3793-5e01-49bf-a6dd-33478cfa9154": {
+      "ProjectGuid": "f0ca3793-5e01-49bf-a6dd-33478cfa9154",
+      "DisplayName": "S5NTPDBMngt",
+      "ColorIndex": 1
+    },
+    "25c62c3c-ba26-4283-87f8-7e06228927fd": {
+      "ProjectGuid": "25c62c3c-ba26-4283-87f8-7e06228927fd",
+      "DisplayName": "RoomsBsnsOps",
+      "ColorIndex": 2
+    },
+    "fbc8f1d0-489a-47cb-b0f7-6da82436a136": {
+      "ProjectGuid": "fbc8f1d0-489a-47cb-b0f7-6da82436a136",
+      "DisplayName": "S5NTP.ErrorPublisher",
+      "ColorIndex": 3
+    },
+    "476e0fb9-966b-475f-8dcc-4dce10af05a5": {
+      "ProjectGuid": "476e0fb9-966b-475f-8dcc-4dce10af05a5",
+      "DisplayName": "NTPS5.BsnsOps.User",
+      "ColorIndex": 4
+    },
+    "9d1ee896-adf3-477a-a200-a34ebbcfdffc": {
+      "ProjectGuid": "9d1ee896-adf3-477a-a200-a34ebbcfdffc",
+      "DisplayName": "NTPS5.BsnsOps.Model",
+      "ColorIndex": 5
+    },
+    "0ac3deb5-9136-4e46-872a-f2926a2e4986": {
+      "ProjectGuid": "0ac3deb5-9136-4e46-872a-f2926a2e4986",
+      "DisplayName": "ResourcesBsnsOps",
+      "ColorIndex": 6
+    },
+    "889e742a-4c77-490f-a91d-cb6f74987452": {
+      "ProjectGuid": "889e742a-4c77-490f-a91d-cb6f74987452",
+      "DisplayName": "UserBsnsOps",
+      "ColorIndex": 7
+    },
+    "95a4ad56-683d-48bb-848c-f3a11ee4dcc1": {
+      "ProjectGuid": "95a4ad56-683d-48bb-848c-f3a11ee4dcc1",
+      "DisplayName": "NTPS5.Security",
+      "ColorIndex": 8
+    },
+    "d62576b3-3a61-497f-975a-3ffe9fb8d516": {
+      "ProjectGuid": "d62576b3-3a61-497f-975a-3ffe9fb8d516",
+      "DisplayName": "UserBsnsOps",
+      "ColorIndex": 9
+    }
+  },
+  "NextColorIndex": 10
+}

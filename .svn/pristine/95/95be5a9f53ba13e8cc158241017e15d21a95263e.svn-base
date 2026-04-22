@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <BaseOutputPath>bin\</BaseOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="BarCommandOps.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MySql.Data" Version="8.0.28" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="MySQLCmdPrms">
+      <HintPath>..\MySQLCmdPrms\bin\Debug\net6.0\MySQLCmdPrms.dll</HintPath>
+      <CopyLocal>True</CopyLocal>
+    </Reference>
+    <Reference Include="NTPS5.BsnsOps.Model">
+      <HintPath>..\NTPS5.BsnsOps.Model\NTPS5.BsnsOps.Model\bin\Debug\net6.0\NTPS5.BsnsOps.Model.dll</HintPath>
+    </Reference>
+    <Reference Include="ResourcesBsnsOps">
+      <HintPath>..\ResourcesBsnsOps\bin\Debug\net6.0\ResourcesBsnsOps.dll</HintPath>
+    </Reference>
+    <Reference Include="S5NTP.ErrorPublisher">
+      <HintPath>..\S5NTP.ErrorPublisher\bin\Debug\net6.0\S5NTP.ErrorPublisher.dll</HintPath>
+      <CopyLocal>True</CopyLocal>
+    </Reference>
+    <Reference Include="S5NTPDBMngt">
+      <HintPath>..\DBManagement\bin\Debug\net6.0\S5NTPDBMngt.dll</HintPath>
+      <CopyLocal>True</CopyLocal>
+    </Reference>
+  </ItemGroup>
+
+</Project>

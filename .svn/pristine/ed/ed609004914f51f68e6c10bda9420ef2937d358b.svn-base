@@ -1,0 +1,257 @@
+﻿using System.Security.Cryptography;
+using System.Text;
+
+namespace NTPS5.Security
+{
+    public static class SecurityService
+    {
+        static string key = "8080808080808080";
+        static string iv = "8080808080808080";
+        /// <summary>
+        /// In addition to just encrypting the string, this library allows you to add hashing before encryption
+        /// Hashing needs another "salt" value to be provided along with the hash algorithm.
+        /// uses RijndaelEncryptDecrypt
+        /// </summary>
+        /// <param name="strinput"></param>
+        /// <returns>
+        /// Encrypted Data
+        /// </returns>
+        public static string Encrypt(string strinput)   
+        {
+            //A sample use:
+            //Encrypt("This is a text to be encrypted","passphraseforencryption","saltvalueforencryption","SHA1");
+            return RijndaelEncryptDecrypt.EncryptDecryptUtils.Encrypt(strinput, "1cc905a15036", "1u!8cz1+[7a]2eM", "SHA1");
+        }
+
+        /// <summary>
+        /// In addition to just decrypting the coded, this library allows you to add hashing before decryption
+        /// Hashing needs another "salt" value to be provided along with the hash algorithm.
+        /// </summary>
+        /// <param name="strinput"></param>
+        /// <returns>
+        /// Actual data
+        /// </returns>
+        public static string Decrypt(string strinput)
+        {
+            return RijndaelEncryptDecrypt.EncryptDecryptUtils.Decrypt(strinput, "1cc905a15036", "1u!8cz1+[7a]2eM", "SHA1");
+        }
+
+        /// <summary>
+        /// Encrypt data using Cryptography based on KeyBytes and IV
+        /// reference System.Security.Cryptography
+        /// ciphermode = CBC
+        /// paddingmode = PKCS7(2)
+        /// </summary>
+        /// <param name="plainText"></param>
+        /// <returns>
+        /// Encrypted Text
+        /// </returns>
+        /// <exception cref="ArgumentNullException"></exception>
+        public static string DataEncryption(string plainText)
+        {            
+            // Check arguments.
+            if (plainText == null || plainText.Length <= 0)
+            {
+                throw new ArgumentNullException("plainText");
+            }
+            if (key == null || key.Length <= 0)
+            {
+                throw new ArgumentNullException("key");
+            }
+            if (iv == null || iv.Length <= 0)
+            {
+                throw new ArgumentNullException("key");
+            }
+            byte[] encrypted;
+            // Create a RijndaelManaged object
+            // with the specified key and IV.
+            using (var rijAlg = new RijndaelManaged())
+            {
+                rijAlg.Mode = CipherMode.CBC;
+                rijAlg.Padding = PaddingMode.PKCS7;
+                rijAlg.FeedbackSize = 128;
+
+                rijAlg.Key = Encoding.UTF8.GetBytes(key);
+                rijAlg.IV = Encoding.UTF8.GetBytes(iv);
+
+                // Create a decrytor to perform the stream transform.
+                var encryptor = rijAlg.CreateEncryptor(rijAlg.Key, rijAlg.IV);
+
+                // Create the streams used for encryption.
+                using (var msEncrypt = new MemoryStream())
+                {
+                    using (var csEncrypt = new CryptoStream(msEncrypt, encryptor, CryptoStreamMode.Write))
+                    {
+                        using (var swEncrypt = new StreamWriter(csEncrypt))
+                        {
+                            //Write all data to the stream.
+                            swEncrypt.Write(plainText);
+                        }
+                        encrypted = msEncrypt.ToArray();
+                    }
+                }
+            }
+            // Return the encrypted bytes from the memory stream.
+            return Convert.ToBase64String(encrypted);
+        }
+
+        /// <summary>
+        /// Decrypt data using Cryptography based on KeyBytes and IV
+        /// reference System.Security.Cryptography
+        /// ciphermode = CBC
+        /// paddingmode = PKCS7(2)
+        /// </summary>
+        /// <param name="cipherText"></param>
+        /// <returns>
+        /// ActualData
+        /// </returns>
+        /// <exception cref="ArgumentNullException"></exception>
+        public static string DataDecryption(string cipherText)
+        {
+            var encrypted = Convert.FromBase64String(cipherText);
+            // Check arguments.
+            if (encrypted == null || encrypted.Length <= 0)
+            {
+                throw new ArgumentNullException("cipherText");
+            }
+            if (key == null || key.Length <= 0)
+            {
+                throw new ArgumentNullException("key");
+            }
+            if (iv == null || iv.Length <= 0)
+            {
+                throw new ArgumentNullException("key");
+            }
+            // Declare the string used to hold
+            // the decrypted text.
+            string plaintext = null;
+            // Create an RijndaelManaged object
+            // with the specified key and IV.
+            using (var rijAlg = new RijndaelManaged())
+            {
+                //Settings
+                rijAlg.Mode = CipherMode.CBC;
+                rijAlg.Padding = PaddingMode.PKCS7;
+                rijAlg.FeedbackSize = 128;
+                rijAlg.Key = Encoding.UTF8.GetBytes(key);
+                rijAlg.IV = Encoding.UTF8.GetBytes(iv);
+                // Create a decrytor to perform the stream transform.
+                var decryptor = rijAlg.CreateDecryptor(rijAlg.Key, rijAlg.IV);
+                try
+                {
+                    // Create the streams used for decryption.
+                    using (var msDecrypt = new MemoryStream(encrypted))
+                    {
+                        using (var csDecrypt = new CryptoStream(msDecrypt, decryptor, CryptoStreamMode.Read))
+                        {
+                            using (var srDecrypt = new StreamReader(csDecrypt))
+                            {
+                                // Read the decrypted bytes from the decrypting stream
+                                // and place them in a string.
+                                plaintext = srDecrypt.ReadToEnd();
+                            }
+                        }
+                    }
+                }
+                catch
+                {
+                    plaintext = "keyError";
+                }
+            }
+            return plaintext;
+        }
+
+        /// <summary>
+        /// ADH -- 05/15/2024  -- It is used to generate password non-reversible salted FIPS 180-4 using compliant hash algorithm for every new user if salt is null it will generate new hash password and salt else it will generate new password  with the existing salt to match with the store hash from db
+        /// </summary>
+        /// <param name="password"></param>
+        /// <returns>
+        /// string object
+        /// </returns>
+        public static (string hashedPassword, string salt) HashPassword(string password,string salt)
+        {
+            byte[] passwordBytes;
+            byte[] hashedBytes;
+            string hashedPassword = "";
+            using (var sha256 = SHA256.Create())
+            {
+                if(!string.IsNullOrEmpty(salt))
+                {
+                    passwordBytes = Encoding.UTF8.GetBytes(password + salt);
+                    hashedBytes = sha256.ComputeHash(passwordBytes);
+                    hashedPassword = Convert.ToBase64String(hashedBytes);
+                    return (hashedPassword, salt);
+                }
+                else
+                {
+                    byte[] saltBytes = GenerateSalt();
+                    salt = Convert.ToBase64String(saltBytes);
+                    passwordBytes = Encoding.UTF8.GetBytes(password + salt);
+                    hashedBytes = sha256.ComputeHash(passwordBytes);
+                    hashedPassword = Convert.ToBase64String(hashedBytes);
+                    return (hashedPassword, salt);
+                }
+                
+            }
+        }
+
+        /// <summary>
+        /// ADH -- 05/15/2024  -- It is used to generate salted key value for every new user password
+        /// </summary>
+        /// <returns>
+        /// string object
+        /// </returns>
+        private static byte[] GenerateSalt()
+        {
+            byte[] salt = new byte[32];
+            using (var rng = new RNGCryptoServiceProvider())
+            {
+                rng.GetBytes(salt);
+            }
+            return salt;
+        }
+
+        ///// <summary>
+        ///// ADH -- 05/15/2024  -- It is used to verify password at the time of UserLogin to verify enetered password is matching with the stored password in db based on salt
+        ///// </summary>
+        ///// <returns>
+        ///// string object
+        ///// </returns>
+        //public static string VerifyPassword(string enteredPassword, string storedSalt)
+        //{
+        //    using (var sha256 = SHA256.Create())
+        //    {
+        //        byte[] passwordBytes = Encoding.UTF8.GetBytes(enteredPassword + storedSalt);
+        //        byte[] hashedBytes = sha256.ComputeHash(passwordBytes);
+        //        string hashedPassword = Convert.ToBase64String(hashedBytes);
+        //        return hashedPassword;
+        //    }
+        //}
+        /// <summary>
+        /// ADH -- 09/03/2022  -- It is used To Decrypt the String based On Hashing Rule Techniques 
+        /// </summary>
+        /// <param name="strinput"></param>
+        /// <param name="strpsphrse"></param>
+        /// <returns>
+        /// string object
+        /// </returns>
+        public static string Decrypt(string strinput, string strpsphrse)
+        {
+            return RijndaelEncryptDecrypt.EncryptDecryptUtils.Decrypt(strinput, strpsphrse, "1u!8cf1+[7a]2eM", "SHA1");
+        }
+
+        /// <summary>
+        /// AP -- 09/03/2022  -- It is used To Encrypt the String based On Hashing Rule Techniques 
+        /// </summary>
+        /// <param name="strinput"></param>
+        /// <param name="strpsphrse"></param>
+        /// <returns>
+        /// string object
+        /// </returns>
+        public static string Encrypt(string strinput, string strpsphrse)
+        {
+
+            return RijndaelEncryptDecrypt.EncryptDecryptUtils.Encrypt(strinput, strpsphrse, "1u!8cf1+[7a]2eM", "SHA1");
+        }
+    }
+}

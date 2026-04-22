@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "ProjectMap": {
+    "8a657be5-9508-4f9c-8ea2-2e319650c6bf": {
+      "ProjectGuid": "8a657be5-9508-4f9c-8ea2-2e319650c6bf",
+      "DisplayName": "DBManagement",
+      "ColorIndex": 0
+    }
+  },
+  "NextColorIndex": 1
+}

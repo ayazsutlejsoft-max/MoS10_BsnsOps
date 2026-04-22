@@ -1,0 +1,164 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v6.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v6.0": {
+      "UserBsnsOps/1.0.0": {
+        "dependencies": {
+          "Dapper.Contrib": "2.0.0.0",
+          "Dapper": "2.0.0.0",
+          "MySql.Data": "8.0.28.0",
+          "MySQLCmdPrms": "1.0.0.0",
+          "NTPS5.BsnsOps.Model": "1.0.0.0",
+          "NTPS5.Security": "1.0.0.0",
+          "ResourcesBsnsOps": "1.0.0.0",
+          "S5NTP.ErrorPublisher": "1.0.0.0",
+          "S5NTPDBMngt": "1.0.0.0"
+        },
+        "runtime": {
+          "UserBsnsOps.dll": {}
+        }
+      },
+      "Dapper.Contrib/2.0.0.0": {
+        "runtime": {
+          "Dapper.Contrib.dll": {
+            "assemblyVersion": "2.0.0.0",
+            "fileVersion": "2.0.78.45418"
+          }
+        }
+      },
+      "Dapper/2.0.0.0": {
+        "runtime": {
+          "Dapper.dll": {
+            "assemblyVersion": "2.0.0.0",
+            "fileVersion": "2.0.123.33578"
+          }
+        }
+      },
+      "MySql.Data/8.0.28.0": {
+        "runtime": {
+          "MySql.Data.dll": {
+            "assemblyVersion": "8.0.28.0",
+            "fileVersion": "8.0.28.0"
+          }
+        }
+      },
+      "MySQLCmdPrms/1.0.0.0": {
+        "runtime": {
+          "MySQLCmdPrms.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "NTPS5.BsnsOps.Model/1.0.0.0": {
+        "runtime": {
+          "NTPS5.BsnsOps.Model.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "NTPS5.Security/1.0.0.0": {
+        "runtime": {
+          "NTPS5.Security.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "ResourcesBsnsOps/1.0.0.0": {
+        "runtime": {
+          "ResourcesBsnsOps.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "S5NTP.ErrorPublisher/1.0.0.0": {
+        "runtime": {
+          "S5NTP.ErrorPublisher.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "S5NTPDBMngt/1.0.0.0": {
+        "runtime": {
+          "S5NTPDBMngt.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "RijndaelEncryptDecrypt/1.0.0.24384": {
+        "runtime": {
+          "RijndaelEncryptDecrypt.dll": {
+            "assemblyVersion": "1.0.0.24384",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "UserBsnsOps/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Dapper.Contrib/2.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Dapper/2.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "MySql.Data/8.0.28.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "MySQLCmdPrms/1.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "NTPS5.BsnsOps.Model/1.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "NTPS5.Security/1.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "ResourcesBsnsOps/1.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "S5NTP.ErrorPublisher/1.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "S5NTPDBMngt/1.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "RijndaelEncryptDecrypt/1.0.0.24384": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

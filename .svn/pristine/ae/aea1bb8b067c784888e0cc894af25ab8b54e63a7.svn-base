@@ -1,0 +1,107 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Remove="app.config" />
+    <Content Remove="web.config" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.2.3" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="6.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BarCommandOps">
+      <HintPath>..\BarCommandOps\bin\Debug\net6.0\BarCommandOps.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="BarModelBsnsOps">
+      <HintPath>..\BarModelBsnsOps\bin\Debug\net6.0\BarModelBsnsOps.dll</HintPath>
+      <CopyLocal>True</CopyLocal>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="ConfigurationBsnsOps">
+      <HintPath>..\ConfigurationBsnsOps\bin\Debug\net6.0\ConfigurationBsnsOps.dll</HintPath>
+      <CopyLocal>True</CopyLocal>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Dapper">
+      <HintPath>..\DBManagement\bin\Debug\net6.0\Dapper.dll</HintPath>
+      <CopyLocal>True</CopyLocal>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Dapper.Contrib">
+      <HintPath>..\DBManagement\bin\Debug\net6.0\Dapper.Contrib.dll</HintPath>
+      <CopyLocal>True</CopyLocal>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Enclave.UdpPerf">
+      <HintPath>bin\Debug\net6.0\Enclave.UdpPerf.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Enclave.UdpPerf.Test">
+      <HintPath>bin\Debug\net6.0\Enclave.UdpPerf.Test.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="FlexiBarStub4">
+      <HintPath>..\..\FlexibarStub\FlexiBarStub\bin\Debug\net6.0\FlexiBarStub4.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="MenuBsnsOps">
+      <HintPath>..\MenuBsnsOps\bin\Debug\net6.0\MenuBsnsOps.dll</HintPath>
+      <CopyLocal>True</CopyLocal>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="MySql.Data">
+      <HintPath>bin\Debug\net6.0\MySql.Data.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="MySQLCmdPrms">
+      <HintPath>..\MySQLCmdPrms\bin\Debug\net6.0\MySQLCmdPrms.dll</HintPath>
+      <CopyLocal>True</CopyLocal>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>bin\Debug\net6.0\Newtonsoft.Json.dll</HintPath>
+      <CopyLocal>True</CopyLocal>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="NTPS5.BsnsOps.Model">
+      <HintPath>..\NTPS5.BsnsOps.Model\NTPS5.BsnsOps.Model\bin\Debug\net6.0\NTPS5.BsnsOps.Model.dll</HintPath>
+      <CopyLocal>True</CopyLocal>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="ResourcesBsnsOps">
+      <HintPath>..\ResourcesBsnsOps\bin\Debug\net6.0\ResourcesBsnsOps.dll</HintPath>
+      <CopyLocal>True</CopyLocal>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RoomsBsnsOps">
+      <HintPath>..\RoomsBsnsOps\bin\Debug\net6.0\RoomsBsnsOps.dll</HintPath>
+      <CopyLocal>True</CopyLocal>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="S5NTP.ErrorPublisher">
+      <HintPath>..\S5NTP.ErrorPublisher\bin\Debug\net6.0\S5NTP.ErrorPublisher.dll</HintPath>
+      <CopyLocal>True</CopyLocal>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="S5NTPDBMngt">
+      <HintPath>..\DBManagement\bin\Debug\net6.0\S5NTPDBMngt.dll</HintPath>
+      <CopyLocal>True</CopyLocal>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="UserBsnsOps">
+      <HintPath>..\UserBsnsOps\bin\Debug\net6.0\UserBsnsOps.dll</HintPath>
+      <CopyLocal>True</CopyLocal>
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

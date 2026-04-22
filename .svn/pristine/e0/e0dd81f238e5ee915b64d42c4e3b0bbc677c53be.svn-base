@@ -1,0 +1,259 @@
+﻿using Newtonsoft.Json;
+using System.Text;
+
+namespace NTPS5.Controllers
+{
+    public class TestPerzTravelController : Controller
+    {
+        private static readonly string apiKey = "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";
+        private static readonly string apiUrl = "https://api.openai.com/v1/chat/completions";
+        [Route("Test/PerzTravelChatGPTApiCall")]
+        [HttpPost]
+        public async Task<PrzTvlRsltObj> GtChatGPTSearchResultAsync([FromBody] FilterOptions flterOptn)
+        {
+            PrzTvlRsltObj rstObj = new PrzTvlRsltObj();
+            try
+            {
+                // string example = "Hi, please create a personalized travel plan for me. I want to travel from Bangalore to ootyon 2025-01-08 to 2025-01-15. My purpose of travel is vacation I have 6 traveller(s), and my interest is Nature.I would like a complete tour roadmap from my food to stay to journery everything, including stay and travel arrangements. My peferance in property type is Hotels and the site should be 4-Star My hotel peferance in ooty is hotel Radisson BLU. ";
+
+               // string response = @"Here’s a personalized travel itinerary for your trip from Bangalore to Ooty from January 8 to January 15, 2025, focusing on nature and ensuring you have a great experience with 4-star accommodations, specifically at the Radisson Blu in Ooty.\n\n---\n\n### Travel Itinerary: Bangalore to Ooty (January 8 - January 15, 2025)\n\n#### Day 1: Arrival in Bangalore\n- **Date:** January 8, 2025\n- **Morning:**\n  - Arrive in Bangalore.\n  - Check into a 4-star hotel (e.g., The Crowne Plaza or Radisson Blu, Bangalore). \n- **Afternoon:**\n  - Lunch at the hotel or a popular restaurant (e.g., Karavalli, known for its South Indian cuisine).\n- **Evening:**\n  - Visit Lalbagh Botanical Garden to enjoy the flora.\n- **Dinner:** Local restaurant focusing on South Indian cuisine.\n\n#### Day 2: Travel to Ooty\n- **Date:** January 9, 2025\n- **Morning:**\n  - Breakfast at the hotel.\n  - Departure to Ooty via cab or private transport (Approx. 6-7 hours).\n  \n- **Arrangements:**\n  - Hire a spacious vehicle (like an Innova Crysta) for comfort.\n- **Scenic Stops:**\n  - Stop at Coonoor for lunch at a scenic viewpoint—consider the Tea County Restaurant.\n  \n- **Afternoon:**\n  - Arrive at Radisson Blu, Ooty.\n  - Check into your hotel and relax.\n\n- **Evening:**\n  - Explore the local area. Visit Ooty Lake for a sunset boat ride.\n  \n- **Dinner:** Dinner at the hotel’s restaurant.\n\n#### Day 3: Explore Ooty\n- **Date:** January 10, 2025\n- **Morning:**\n  - Breakfast at the hotel.\n  - Visit Botanical Gardens to enjoy the beautiful flowerbeds and trees.\n  \n- **Afternoon:**\n  - Lunch at a local restaurant (e.g., Doddabetta Tea House).\n- **Post-Lunch:**\n  - Visit Doddabetta Peak for breathtaking views and some light trekking.\n\n- **Evening:**\n  - Return to the hotel and relax.\n  \n- **Dinner:** Dinner at the hotel or a local restaurant (like Nahar’s Sidewalk Café).\n\n#### Day 4: Nilgiri Mountain Railway\n- **Date:** January 11, 2025\n- **Morning:**\n  - Breakfast at the hotel.\n  - Take the Nilgiri Mountain Railway to Coonoor (tickets can be booked in advance; consider a morning trip).\n  \n- **Afternoon:**\n  - Explore Coonoor (visit Sim’s Park, Lamb’s Rock, and Ketti Valley view).\n  - Lunch in Coonoor (at the same restaurant or another option like the Tea Factory Café).\n  \n- **Evening:**\n  - Return to Ooty by train and check in at the hotel.\n  \n- **Dinner:** Try some traditional South Indian dishes at a nearby hotel or at your hotel restaurant.\n\n#### Day 5: Explore Nature Parks\n- **Date:** January 12, 2025\n- **Morning:**\n  - Breakfast at the hotel.\n  - Visit Mudumalai National Park for a guided nature safari (pre-book).\n  \n- **Afternoon:**\n  - After the safari, have lunch at a restaurant near the park.\n  \n- **Evening:**\n  - Return to Ooty.\n  \n- **Dinner:** Enjoy dinner at the hotel.\n\n#### Day 6: Day at Leisure or Adventure Activities\n- **Date:** January 13, 2025\n- **Morning:**\n  - Breakfast at the hotel.\n  - Choose from leisure activities such as yoga, spa treatments, or local shopping.\n  \n- **Afternoon:**\n  - Visit nearby attractions like the Rose Garden or the Ooty Railway Station.\n  - Lunch at a local spot.\n  \n- **Evening:**\n  - Spend the evening at leisure or partake in adventure activities like trekking or horse riding.\n\n- **Dinner:** Hotel restaurant or local eatery.\n\n#### Day 7: Ooty to Bangalore\n- **Date:** January 14, 2025\n- **Morning:**\n  - Breakfast at the hotel.\n  - Check out from the Radisson Blu hotel.\n  \n- **Depart for Bangalore:**\n  - Travel back to Bangalore via your booked vehicle.\n  \n- **Afternoon:**\n  - Stop for lunch en route (consider a popular dhaba or restaurant).\n  \n- **Evening:**\n  - Arrive in Bangalore, check into your hotel for the night.\n\n- **Dinner:** Enjoy a dinner at a renowned restaurant in Bangalore.\n\n#### Day 8: Departure\n- **Date:** January 15, 2025\n- **Morning:**\n  - Breakfast at the hotel.\n  - Check out and prepare for departure.\n  \n- **Travel Arrangements:** Airport transfers for your flight back home.\n\n---\n\n### Accommodation & Dining Summary:\n- **Bangalore Hotels**: The Crowne Plaza or Radisson Blu.\n- **Ooty Hotel**: Radisson Blu.\n- **Meals**: A mix of hotel dining and local restaurants focusing on South Indian cuisine and local specialties.\n\n### Travel Tips:\n- **Weather:** January can be chilly in Ooty, so pack warm clothing.\n- **Booking:** Ensure that you book your hotels and any necessary attractions in advance.\n- **Payment:** Keep cash for local markets and small eateries, but cards are accepted in hotels and major restaurants.\n- **Packing:** Include sturdy shoes for trekking, a light backpack for day trips, and a good camera for nature photography.\n\nI hope this itinerary helps you have a memorable vacation in Ooty! Feel free to adjust any activities or dining experiences as per your group’s preferences. Safe travels!";
+
+               // rstObj = GetTheFormattedResult(response);
+
+                 string requestContent = $"Hi, please create a personalized travel plan for me. I want to travel from {flterOptn.Source} to {flterOptn.Destination}  on {flterOptn.Departure.ToString("dd-MM-yyyy")} to {flterOptn.Arrival.ToString("dd-MM-yyyy")} for total {flterOptn.NoOfTraveller} traveller(s). My purpose of travel is {flterOptn.TravelReason} and my interest is in {flterOptn.Interest}. I would like a complete tour roadmap from my food to stay to journery everything, including stay and travel arrangements. My peferance in property type is {flterOptn.PropertyType} Hotels and the site should be {flterOptn.Popularity}. My hotel peferance in {flterOptn.Arrival} is {flterOptn.HotelName} "; 
+
+                var response = await GetChatGptResponse(requestContent);
+
+                if (response != null)
+                {
+                    rstObj = GetTheFormattedResult(response.ToString());
+                    rstObj.MessageToUser = "Success";
+                }
+                else
+                {
+                    rstObj.MessageToUser = "Error";
+                }
+            }
+            catch (Exception ex)
+            {
+                rstObj.MessageToUser = "Error";
+            }
+            return rstObj;
+        }
+
+        private PrzTvlRsltObj GetTheFormattedResult(string response)
+        {
+            PrzTvlRsltObj resultObj = new PrzTvlRsltObj();
+            try
+            {
+                resultObj.FirstGenericMessage = response;
+                string[] mainStrArr = response.Split(@"\n\n###");
+
+                if (mainStrArr.Length > 0 || mainStrArr.Length > 1)
+                {
+                    resultObj.FirstGenericMessage = mainStrArr[0];
+
+                    string[] MainActivityArr = mainStrArr[1].Split("####");
+
+                    if (MainActivityArr.Length > 0 || MainActivityArr.Length > 1)
+                    {
+                        resultObj.TotalDays = MainActivityArr.Length;
+                        int count = 0;
+                        resultObj.DayWiseActivities = new();
+                        foreach (string str in MainActivityArr)
+                        {
+                            resultObj.DayWiseActivities.Add(ParseItinerary(str));
+                            //resultObj.DayWiseActivities.Add(new IndvdualDayItenary
+                            //    {
+                            //        DayIndex = count + 1,
+                            //        DayName = str,
+                            //    });
+
+                        }
+                    }
+                }
+                resultObj.FirstGenericMessage = mainStrArr[0];
+
+
+                if (mainStrArr[mainStrArr.Length - 1].Contains("**"))
+                    resultObj.LastGenericMessage = mainStrArr[mainStrArr.Length - 1];
+
+
+            }
+            catch (Exception ex)
+            {
+                resultObj.MessageToUser = "Error";
+            }
+            return resultObj;
+        }
+
+        private IndvdualDayItenary ParseItinerary(string input)
+        {
+            IndvdualDayItenary perDayObj = new();
+            // Split the input into lines  
+            string[] lines = input.Split(new[] { "\\n" }, StringSplitOptions.RemoveEmptyEntries);
+            perDayObj.DayName = lines[0].Trim();
+
+            perDayObj.LstOfActivites = new();
+            MainActivityArea currentSegment = null;
+
+            foreach (string line in lines)
+            {
+                string trimmedLine = line.Trim();
+                if (trimmedLine != "")
+                {
+                    if (trimmedLine.StartsWith("- **"))
+                    {
+                        // New segment  
+                        if (currentSegment != null)
+                        {
+                            perDayObj.LstOfActivites.Add(currentSegment);
+                        }
+
+                        // Create new segment  
+                        currentSegment = new MainActivityArea
+                        {
+                            ActivityName = trimmedLine.Substring(4, trimmedLine.IndexOf(':') - 4).Trim(),
+                            DetailedActivity = trimmedLine.Contains("* ") ? new List<ActivityDetails> { new ActivityDetails { ActivityDescription = trimmedLine.Substring(trimmedLine.IndexOf(':') + 2) } } :  new List<ActivityDetails>()
+                        };
+                    }
+                    else if (trimmedLine.StartsWith("- "))
+                    {
+                        // Add activity to the current segment  
+                        if (currentSegment != null)
+                        {
+                            if (currentSegment.DetailedActivity != null)
+                                currentSegment.DetailedActivity.Add(new ActivityDetails { ActivityDescription = trimmedLine.Substring(2).Trim() });
+                            else
+                            {
+                                currentSegment.DetailedActivity = new List<ActivityDetails>
+                                {
+                                    new ActivityDetails { ActivityDescription = trimmedLine.Substring(2).Trim() }
+                                };
+                            }
+                        }
+                    }
+
+                }
+            }
+
+            // Add the last segment if it exists  
+            if (currentSegment != null)
+            {
+                perDayObj.LstOfActivites.Add(currentSegment);
+            }
+
+            return perDayObj;
+        }
+
+        public static async Task<StringBuilder> GetChatGptResponse(string prompt)
+        {
+            StringBuilder stringBuilder = new StringBuilder();
+            using (var client = new HttpClient())
+            {
+                // Set the Authorization header with the API key
+                client.DefaultRequestHeaders.Add("Authorization", $"Bearer {apiKey}");
+
+                // Create the request payload
+                var requestBody = new
+                {
+                    model = "gpt-4o-mini", // Or use the latest model like "gpt-4" if you have access
+                    messages = new[]
+                    {
+                    new { role = "system", content = "You are a helpful assistant." },
+                    new { role = "user", content = prompt }
+                },
+                    max_tokens = 100
+                };
+
+                // Serialize the payload to JSON
+                var jsonContent = JsonConvert.SerializeObject(requestBody);
+
+                // Create the HTTP content to send in the request
+                var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+
+                // Send the request
+                var httpResponse = await client.PostAsync(apiUrl, content);
+
+                if (httpResponse.IsSuccessStatusCode)
+                {
+                    // Parse the response
+                    var responseBody = await httpResponse.Content.ReadAsStringAsync();
+                    var chatResponse = JsonConvert.DeserializeObject<ChatGptResponse>(responseBody);
+                    return string.IsNullOrEmpty(chatResponse.Choices[0].Message.Content) ? stringBuilder.Append("") : stringBuilder.Append(chatResponse.Choices[0].Message.Content);
+                }
+                else
+                {
+                    return stringBuilder.Append($"Error: {httpResponse.StatusCode}, {httpResponse.ReasonPhrase}");
+                }
+            }
+        }
+    }
+
+    public class FilterOptions
+    {
+        public string Source { get; set; }
+        public string Destination { get; set; }
+
+        public DateTime Departure { get; set; }
+        public DateTime Arrival { get; set; }
+
+        public string HotelName { get; set; }
+        public string TravelReason { get; set; }
+        public string Popularity { get; set; }
+        public string PropertyType { get; set; }
+        public string Interest { get; set; }
+        public int NoOfTraveller { get; set; }
+    }
+
+
+    public class ChatGptResponse
+    {
+        public class Choice
+        {
+            public Message Message { get; set; }
+        }
+
+        public class Message
+        {
+            public string Role { get; set; }
+            public string Content { get; set; }
+        }
+
+        public Choice[] Choices { get; set; }
+    }
+
+    public class PrzTvlRsltObj
+    {
+        public int TotalDays { get; set; }
+        public string FirstGenericMessage { get; set; }
+        public List<IndvdualDayItenary> DayWiseActivities { get; set; }
+        public string LastGenericMessage { get; set; }
+        public string MessageToUser { get; set; }
+    }
+
+    public class IndvdualDayItenary
+    {
+        public int DayIndex { get; set; }
+        public string DayName { get; set; }
+        public DateTime Date { get; set; }
+
+        public List<MainActivityArea> LstOfActivites { get; set; }
+    }
+
+    public class MainActivityArea
+    {
+        public string ActivityTime { get; set; }
+        public string ActivityName { get; set; }
+
+        public List<ActivityDetails> DetailedActivity { get; set; }
+    }
+
+    public class ActivityDetails
+    {
+        public string ActivityType { get; set; }
+        public bool ExternalServiceRequired { get; set; }
+        public string TimeOfTheDay { get; set; }
+        public string ActivityDescription { get; set; }
+    }
+}

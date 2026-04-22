@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="MySql.Data">
+      <HintPath>..\NTPS5\bin\Debug\net6.0\MySql.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="MySQLCmdPrms">
+      <HintPath>..\NTPS5\bin\Debug\net6.0\MySQLCmdPrms.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\NTPS5\bin\Debug\net6.0\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NTPS5.BsnsOps.Model">
+      <HintPath>..\NTPS5.BsnsOps.Model\NTPS5.BsnsOps.Model\bin\Debug\net6.0\NTPS5.BsnsOps.Model.dll</HintPath>
+    </Reference>
+    <Reference Include="ResourcesBsnsOps">
+      <HintPath>..\ResourcesBsnsOps\bin\Debug\net6.0\ResourcesBsnsOps.dll</HintPath>
+    </Reference>
+    <Reference Include="S5NTP.ErrorPublisher">
+      <HintPath>..\S5NTP.ErrorPublisher\bin\Debug\net6.0\S5NTP.ErrorPublisher.dll</HintPath>
+    </Reference>
+    <Reference Include="S5NTPDBMngt">
+      <HintPath>..\DBManagement\bin\Debug\net6.0\S5NTPDBMngt.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

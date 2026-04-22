@@ -1,0 +1,19 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+
+  "ApplicationDefaults": {
+    "ConnectionStrings": {
+      "DBConnection": "Persist Security Info=False;User ID=root;Password=root;Initial Catalog=mbs5ntp;Data Source=localhost;Charset=utf8;Allow Zero Datetime=true;"
+    },
+  "TimeOut": 60,
+  "LogMode": 1,
+  "ERPATH": "C:\\ELog\\ERNTPS5.txt",
+  "LOGERROR": 1
+}
+}
